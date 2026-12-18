@@ -1,0 +1,19 @@
+{
+  "name": "hotline",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.mjs",
+  "scripts": {
+    "test": "node --test test.mjs",
+    "demo": "node demo.mjs",
+    "start": "node --env-file=.env server.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "twilio": "^6.4.1",
+    "ws": "^8.23.3"
+  }
+}

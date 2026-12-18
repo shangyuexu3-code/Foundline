@@ -1,5 +1,5 @@
-import { FastifyBaseLogger } from 'fastify';
-import { WebSocket } from '@fastify/websocket';
+import type { FastifyBaseLogger } from 'fastify';
+import type { WebSocket } from '@fastify/websocket';
 
 type BaseAudioMessage = {
   sequenceNumber: number;
@@ -162,16 +162,9 @@ export default class StreamSocket {
    * Routes the message to the correct callback
    * @param message
    */
-  private onMessage = (message: unknown) => {
-    const parse = () => {
-      if (typeof message === 'string') {
-        return JSON.parse(message.toString()) as AudioMessage;
-      }
-      return JSON.parse(message.toString()) as AudioMessage;
-    };
-
+  private onMessage = (message: Buffer | string) => {
     try {
-      const parsed = parse();
+      const parsed = JSON.parse(message.toString()) as AudioMessage;
 
       if (parsed.event === 'start') {
         this.onStartCallback.map((cb) => cb(parsed));
@@ -192,9 +185,7 @@ export default class StreamSocket {
         this.logger.error('Unknown event: %s', JSON.stringify(parsed));
       }
     } catch (error) {
-      this.logger.error('Error parsing message1', { error });
-      this.logger.error('Error is1 %s', JSON.stringify(error));
-      this.logger.error('Message is1 %s', JSON.stringify(message));
+      this.logger.error('Invalid stream event');
     }
   };
 }
