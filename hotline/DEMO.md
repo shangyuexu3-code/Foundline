@@ -10,4 +10,4 @@ Capture a real authorized call after configuration. Never show API keys, persona
 
 **1:25–2:00** Try a second call with an unknown sticker. Demonstrate interruption and the fallback after a second failed description. Check that no candidate features are read aloud.
 
-**2:00–2:15** Show the audio path diagram. “Twilio Media Streams carries the call in both directions. The prototype uses synthetic inventory. The next step is a staffed pilot with a real inventory system.”
+**2:00–2:15** Show the audio path diagram. “Twilio carries the conversation in both directions. The prototype uses synthetic inventory. The next step is a staffed pilot with a real inventory system.”

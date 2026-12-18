@@ -148,3 +148,45 @@ test('real loopback WebSocket verifies Twilio handshake and routes audio both wa
   client.close();
   await once(client, 'close');
 });
+import { relay, dialogue } from './relay.mjs';
+test('Relay uses final speech only and hides bin', (t) => {
+  const socket = new Peer(),
+    entries = [];
+  relay(socket, (...pair) => entries.push(pair));
+  t.after(() => socket.emit('close'));
+  const speak = (voicePrompt, last = true) =>
+    socket.receive({ type: 'prompt', last, voicePrompt });
+  speak('blue', false);
+  assert.equal(socket.out.length, 0);
+  speak('I lost a blue water bottle at the library');
+  assert.match(socket.out[0].token, /sticker/);
+  speak('There is a fox sticker');
+  assert.equal(entries[0][1], 'A13');
+  assert.ok(!JSON.stringify(socket.out).includes('A13'));
+  speak('fox');
+  assert.equal(entries.length, 1);
+});
+test('Relay refers unknown descriptions to staff', () => {
+  const say = dialogue(() => assert.fail());
+  say('black backpack at the gym');
+  say('a badger');
+  assert.match(say('a raccoon'), /manual/);
+});
+test('Relay webhook generates ConversationRelay XML', async (t) => {
+  const secret = randomUUID(),
+    domain = 'demo.example.org';
+  const app = createGateway(domain, secret, () => {}, true);
+  app.listen(0, '127.0.0.1');
+  await once(app, 'listening');
+  t.after(() => app.close());
+  const sig = twilio.getExpectedTwilioSignature(
+    secret,
+    'https://' + domain + '/incoming-call',
+    {},
+  );
+  const response = await fetch(
+    'http://127.0.0.1:' + app.address().port + '/incoming-call',
+    { method: 'POST', headers: { 'x-twilio-signature': sig } },
+  );
+  assert.match(await response.text(), /<ConversationRelay .*intercept/);
+});

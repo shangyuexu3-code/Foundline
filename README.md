@@ -21,7 +21,13 @@ npm run demo -- circle
 
 The CLI replays the **matching tool** with structured answers. It prints both sides for inspection. Fox and moon should route to different staff bins. Circle should request another description. The tests also exercise a local WebSocket and HTTP webhook with synthetic signatures and a simulated model.
 
-## How a call works
+## Voice modes
+
+The sample environment selects **ConversationRelay**. Twilio handles speech recognition and synthesis. A local English dialogue policy extracts a limited set of keywords and asks for missing facts. No external LLM key is used. ConversationRelay requires an eligible upgraded Twilio account and activation. A trial alone is insufficient. Unknown words, negation and ambiguity can require staff assistance.
+
+For **Media Streams**, set VOICE_MODE=media and provide an OpenAI Realtime key in a supported region. The diagram below describes this second mode.
+
+## How a Media Streams call works
 
 ```mermaid
 sequenceDiagram
@@ -49,7 +55,7 @@ The model never receives the inventory or storage bin from the tool. Each call g
 
 Use only where both providers support your account and location. Live use can incur charges. Check billing, number restrictions and consent before testing. Use fictional items and a dedicated test number.
 
-1. In `hotline`, copy `.env.example` to `.env`. Set the Twilio Auth Token for webhook validation and an OpenAI API key with Realtime access. Do not share or commit credentials.
+1. In `hotline`, copy `.env.example` to `.env`. Set the Twilio Auth Token for webhook validation and, only for Media Streams, an OpenAI API key with Realtime access. Do not share or commit credentials.
 2. Open an HTTPS tunnel with WebSocket support to 127.0.0.1:5050. Set NGROK_DOMAIN to the public hostname only. Set the Twilio number's incoming voice webhook to HTTPS POST at `https://YOUR_HOST/incoming-call`. Keep the hostname and paths unchanged through the proxy. Update both settings after tunnel changes.
 3. Run `npm start` from `hotline`. Have the desk operator watch the local console. No Studio, Flex, outbound dialer or second number is used in this fork's hotline.
 4. Call the test number. Say “I lost a blue bottle at the library.” Wait for the identifying detail question. Say “A fox sticker.” Verify that the spoken reference matches the console and no bin is spoken. Repeat with an unknown description. Never give real identifying information.

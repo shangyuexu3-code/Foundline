@@ -1,7 +1,7 @@
 import twilio from 'twilio';
 import { createServer } from 'node:http';
 import { WebSocketServer } from 'ws';
-export function createGateway(domain, token, accept) {
+export function createGateway(domain, token, accept, useRelay = false) {
   if (!token || !domain || !/^[a-z0-9.-]+$/i.test(domain))
     throw Error('Set public DNS name and Twilio token');
   const verify = (req, params) =>
@@ -30,13 +30,23 @@ export function createGateway(domain, token, accept) {
         return;
       }
       const xml = new twilio.twiml.VoiceResponse();
-      xml.say(
-        'AI demo. Use fictional details only. Audio goes to OpenAI. Hang up now to opt out.',
-      );
-      xml.pause({ length: 2 });
-      xml
-        .connect()
-        .stream({ name: 'Foundline', url: 'wss://' + domain + '/intercept' });
+      if (useRelay) {
+        xml
+          .connect()
+          .conversationRelay({
+            url: 'wss://' + domain + '/intercept',
+            welcomeGreeting:
+              'Foundline AI demo. Use fictional details only. What did you lose?',
+          });
+      } else {
+        xml.say(
+          'AI demo. Use fictional details only. Audio goes to OpenAI. Hang up now to opt out.',
+        );
+        xml.pause({ length: 2 });
+        xml
+          .connect()
+          .stream({ name: 'Foundline', url: 'wss://' + domain + '/intercept' });
+      }
       res.writeHead(200, { 'Content-Type': 'text/xml' }).end(xml.toString());
     } catch {
       res.writeHead(400).end();
