@@ -1,0 +1,41 @@
+///|
+test "indexed queries agree with scans in inventory order" {
+  let stock : Array[Record] = []
+  for i in 0..<120 {
+    stock.push({
+      id: i,
+      facts: { "color": (i % 5).to_string(), "place": (i % 7).to_string() },
+    })
+  }
+  let index = Inventory::new(stock)
+  for i in -1..<6 {
+    for j in -1..<8 {
+      let query = {
+        "color": if i < 0 {
+          ""
+        } else {
+          i.to_string()
+        },
+        "place": if j < 0 {
+          ""
+        } else {
+          j.to_string()
+        },
+      }
+      assert_eq(
+        index.lookup(query).map(r => r.id),
+        candidates(stock, query).map(r => r.id),
+      )
+    }
+  }
+}
+
+///|
+test "source and result mutations cannot corrupt the index" {
+  let rows = bottles()
+  let index = Inventory::new(rows)
+  rows[0].facts["mark"] = "owl"
+  index.lookup({ "mark": "fox" })[0].facts["mark"] = "owl"
+  assert_eq(index.lookup({ "mark": "fox" })[0].facts["mark"], "fox")
+  assert_eq(index.lookup({ "mark": "owl" })[0].id, 2)
+}

@@ -1,11 +1,35 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "shangyuexu3-code/foundline"
 
+import {
+  "moonbitlang/core/debug",
+}
+
 // Values
+pub fn candidates(Array[Record], Map[String, String]) -> Array[Record]
+
+pub fn prompt(Array[Record], Map[String, String]) -> Prompt
 
 // Errors
 
 // Types and methods
+pub struct Inventory {
+  rows : Array[Record]
+  buckets : Map[String, Map[String, Array[Record]]]
+}
+pub fn Inventory::lookup(Self, Map[String, String]) -> Array[Record]
+pub fn Inventory::new(Array[Record]) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Prompt {
+  Ask(String)
+  StaffReview
+}
+
+pub(all) struct Record {
+  id : Int32
+  facts : Map[String, String]
+}
 
 // Type aliases
 
