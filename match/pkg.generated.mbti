@@ -10,6 +10,8 @@ pub fn candidates(Array[Record], Map[String, String]) -> Array[Record]
 
 pub fn prompt(Array[Record], Map[String, String]) -> Prompt
 
+pub fn review_reason(Array[Record], Map[String, String]) -> ReviewReason
+
 // Errors
 
 // Types and methods
@@ -29,6 +31,14 @@ pub(all) enum Prompt {
 pub(all) struct Record {
   id : Int32
   facts : Map[String, String]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ReviewReason {
+  NoCandidate
+  Ambiguous
+  MissingEvidence
+  VerifyInPerson
 }
 
 // Type aliases
