@@ -38,7 +38,15 @@ pub fn prompt_skipping(
   answers : Map[String, String],
   skipped : Array[String],
 ) -> Prompt {
-  let rows = candidates(stock, answers)
+  choose_question(candidates(stock, answers), answers, skipped)
+}
+
+///|
+fn choose_question(
+  rows : Array[Record],
+  answers : Map[String, String],
+  skipped : Array[String],
+) -> Prompt {
   if rows.is_empty() {
     return StaffReview
   }

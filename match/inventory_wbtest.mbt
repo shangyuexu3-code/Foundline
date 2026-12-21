@@ -53,3 +53,19 @@ test "caller prompt excludes staff-only facts" {
     inventory.ask({ "mark": "absent" }, []),
   )
 }
+
+///|
+test "indexed prompts agree with scans for broad and selective queries" {
+  let rows = synthetic_stock(700)
+  let inventory = Inventory::new(rows)
+  for place in ["", "42", "absent"] {
+    for color in ["", "3", "absent"] {
+      let answers = { "place": place, "color": color }
+      for skip in [[], ["place"], ["color"], ["place", "color"]] {
+        assert_true(
+          inventory.ask(answers, skip) == prompt_skipping(rows, answers, skip),
+        )
+      }
+    }
+  }
+}

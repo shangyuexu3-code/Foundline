@@ -31,7 +31,7 @@ pub fn Inventory::new(stock : Array[Record]) -> Inventory {
 }
 
 ///|
-pub fn Inventory::lookup(
+fn Inventory::matching_rows(
   self : Inventory,
   answers : Map[String, String],
 ) -> Array[Record] {
@@ -46,7 +46,15 @@ pub fn Inventory::lookup(
       Some(group) => if group.length() < pool.length() { pool = group }
     }
   }
-  candidates(pool, answers).map(snapshot)
+  candidates(pool, answers)
+}
+
+///|
+pub fn Inventory::lookup(
+  self : Inventory,
+  answers : Map[String, String],
+) -> Array[Record] {
+  self.matching_rows(answers).map(snapshot)
 }
 
 ///|
@@ -56,5 +64,5 @@ pub fn Inventory::ask(
   answers : Map[String, String],
   skipped : Array[String],
 ) -> Prompt {
-  prompt_skipping(self.lookup(answers), answers, skipped)
+  choose_question(self.matching_rows(answers), answers, skipped)
 }
