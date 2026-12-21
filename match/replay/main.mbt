@@ -6,10 +6,10 @@ fn main {
   ]
   let inventory = @match.Inventory::new(stock)
   let answers = { "color": "blue" }
-  for mark in ["", "fox", "owl", "unknown"] {
+  for mark in ["", "fox", "owl", "leaf"] {
     answers["mark"] = mark
     let rows = inventory.lookup(answers)
-    let message = match @match.prompt(rows, answers) {
+    let message = match inventory.ask(answers, []) {
       Ask(field) => "describe " + field
       StaffReview => "staff review"
     }

@@ -39,3 +39,17 @@ test "source and result mutations cannot corrupt the index" {
   assert_eq(index.lookup({ "mark": "fox" })[0].facts["mark"], "fox")
   assert_eq(index.lookup({ "mark": "owl" })[0].id, 2)
 }
+
+///|
+test "caller prompt excludes staff-only facts" {
+  let rows = bottles()
+  rows[0].facts["shelf"] = "A"
+  rows[1].facts["shelf"] = "B"
+  let inventory = Inventory::new(rows)
+  assert_true(inventory.ask({ "shelf": "A" }, []) == Ask("mark"))
+  assert_true(inventory.ask(Map([]), ["mark"]) == StaffReview)
+  assert_true(
+    inventory.ask({ "mark": "owl" }, []) ==
+    inventory.ask({ "mark": "absent" }, []),
+  )
+}

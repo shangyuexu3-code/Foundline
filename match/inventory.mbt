@@ -1,7 +1,7 @@
 ///|
 pub struct Inventory {
-  rows : Array[Record]
-  buckets : Map[String, Map[String, Array[Record]]]
+  priv rows : Array[Record]
+  priv buckets : Map[String, Map[String, Array[Record]]]
 }
 
 ///|
@@ -47,4 +47,14 @@ pub fn Inventory::lookup(
     }
   }
   candidates(pool, answers).map(snapshot)
+}
+
+///|
+/// Caller-facing entry point. Never return stored records or staff reasons.
+pub fn Inventory::ask(
+  self : Inventory,
+  answers : Map[String, String],
+  skipped : Array[String],
+) -> Prompt {
+  prompt_skipping(self.lookup(answers), answers, skipped)
 }

@@ -18,9 +18,9 @@ pub fn review_reason(Array[Record], Map[String, String]) -> ReviewReason
 
 // Types and methods
 pub struct Inventory {
-  rows : Array[Record]
-  buckets : Map[String, Map[String, Array[Record]]]
+  // private fields
 }
+pub fn Inventory::ask(Self, Map[String, String], Array[String]) -> Prompt
 pub fn Inventory::lookup(Self, Map[String, String]) -> Array[Record]
 pub fn Inventory::new(Array[Record]) -> Self
 
