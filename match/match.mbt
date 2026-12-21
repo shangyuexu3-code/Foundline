@@ -29,6 +29,15 @@ pub fn candidates(
 
 ///|
 pub fn prompt(stock : Array[Record], answers : Map[String, String]) -> Prompt {
+  prompt_skipping(stock, answers, [])
+}
+
+///|
+pub fn prompt_skipping(
+  stock : Array[Record],
+  answers : Map[String, String],
+  skipped : Array[String],
+) -> Prompt {
   let rows = candidates(stock, answers)
   if rows.is_empty() {
     return StaffReview
@@ -36,7 +45,7 @@ pub fn prompt(stock : Array[Record], answers : Map[String, String]) -> Prompt {
   let mut best = rows.length()
   let mut question = StaffReview
   for field in ["mark", "item", "place", "color"] {
-    if answers.get(field).unwrap_or("") != "" {
+    if skipped.contains(field) || answers.get(field).unwrap_or("") != "" {
       continue
     }
     let sizes : Map[String, Int32] = Map([])
@@ -59,6 +68,7 @@ pub fn prompt(stock : Array[Record], answers : Map[String, String]) -> Prompt {
     }
   }
   if rows.length() == 1 &&
+    !skipped.contains("mark") &&
     answers.get("mark").unwrap_or("") == "" &&
     rows[0].facts.get("mark").unwrap_or("") != "" {
     return Ask("mark")

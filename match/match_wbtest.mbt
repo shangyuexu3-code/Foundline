@@ -53,3 +53,16 @@ test "prefer balanced split over a rare mark" {
   }
   assert_true(prompt(rows, Map([])) == Ask("place"))
 }
+
+///|
+test "unknown mark does not cause repeated questions" {
+  let rows = bottles()
+  rows[0].facts["place"] = "gym"
+  rows[1].facts["place"] = "hall"
+  assert_true(prompt_skipping(rows, Map([]), ["mark"]) == Ask("place"))
+  assert_true(prompt_skipping(rows, Map([]), ["mark", "place"]) == StaffReview)
+  assert_true(
+    prompt_skipping(rows, { "place": "gym" }, ["mark"]) == StaffReview,
+  )
+  assert_eq(candidates(rows, Map([])).length(), 2)
+}
