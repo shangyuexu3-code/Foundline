@@ -66,3 +66,16 @@ pub fn Inventory::ask(
 ) -> Prompt {
   choose_question(self.matching_rows(answers), answers, skipped)
 }
+
+///|
+/// Validate external stock before building a snapshot.
+pub fn Inventory::checked(stock : Array[Record]) -> Result[Inventory, Int32] {
+  let seen : Map[Int32, Bool] = Map([])
+  for row in stock {
+    if seen.contains(row.id) {
+      return Err(row.id)
+    }
+    seen[row.id] = true
+  }
+  Ok(Inventory::new(stock))
+}

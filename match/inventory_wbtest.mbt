@@ -69,3 +69,18 @@ test "indexed prompts agree with scans for broad and selective queries" {
     }
   }
 }
+
+///|
+test "reject reused IDs but preserve indistinguishable objects" {
+  let rows = bottles()
+  let duplicate = { id: rows[0].id, facts: rows[1].facts, }
+  match Inventory::checked([rows[0], duplicate]) {
+    Err(id) => assert_eq(id, rows[0].id)
+    Ok(_) => fail("duplicate ID accepted")
+  }
+  let twin = { id: rows[1].id, facts: rows[0].facts, }
+  match Inventory::checked([rows[0], twin]) {
+    Err(_) => fail("distinct IDs rejected")
+    Ok(index) => assert_eq(index.lookup(Map([])).length(), 2)
+  }
+}

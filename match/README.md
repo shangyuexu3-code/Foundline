@@ -17,3 +17,5 @@
 当认领人记不清某项特征时，调用 prompt_skipping(stock, answers, skipped)，把该字段名加入 skipped，回答留空。系统会尝试其他可区分的特征，耗尽后转人工。跳过的字段不作为排除候选的依据。
 
 来电接口使用 inventory.ask(answers, skipped)，只返回待询问字段或转人工信号。库存及 lookup 应留在可信服务端，库本身不提供网络鉴权。
+
+外部库存建议用 Inventory::checked 导入。若两个物品使用同一编号，返回 Err(首个重复编号)，请修正后重新导入。编号不同但描述相同的物品均予保留。Inventory::new 仅供已验证的数据使用。
