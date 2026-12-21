@@ -1,5 +1,22 @@
 # Foundline · a voice lost-and-found desk
 
+## Foundline Match · MoonBit
+
+The [offline verification engine](match/README.md) selects a question without reading inventory values aloud. It runs independently of the JavaScript phone prototype below. With the MoonBit CLI installed, run these commands from the repository root.
+
+```sh
+cd match
+moon test
+moon run replay
+moon bench
+```
+
+The [public API scenario](match/desk_test.mbt) follows a caller who gives an incorrect marking, corrects it and then withdraws it. Staff see the candidate count return from zero to one to two. The caller receives only a question or a referral to staff. The replay prints both views for demonstration using synthetic records. No call authorizes collection.
+
+Development used AI assistance for implementation, tests and documentation.
+
+## Voice prototype
+
 Two blue bottles came back from the library. Only one has a fox sticker.
 Foundline asks the caller what they remember without reading out a list of possible answers.
 
@@ -67,3 +84,4 @@ Each call is capped at 180 seconds. The app keeps no recording or transcript fil
 ## Origin
 
 MIT. Forked from [Twilio Samples](https://github.com/twilio-samples/live-translation-openai-realtime-api/tree/ce3c01a12bd9df2c56adf54073cce2d6f861f6b4). [Upstream instructions](UPSTREAM.md) describe the separate translation app. This version adapts its StreamSocket for Node 24 and adds a one-call voice gateway, tool-based matching, operator handoff, interruption handling and offline tests. The new implementation and documentation were developed with OpenAI Codex. See [demo outline](hotline/DEMO.md).
+

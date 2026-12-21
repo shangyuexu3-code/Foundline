@@ -1,0 +1,49 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "shangyuexu3-code/foundline"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn candidates(Array[Record], Map[String, String]) -> Array[Record]
+
+pub fn prompt(Array[Record], Map[String, String]) -> Prompt
+
+pub fn prompt_skipping(Array[Record], Map[String, String], Array[String]) -> Prompt
+
+pub fn review_reason(Array[Record], Map[String, String]) -> ReviewReason
+
+// Errors
+
+// Types and methods
+pub struct Inventory {
+  // private fields
+}
+pub fn Inventory::ask(Self, Map[String, String], Array[String]) -> Prompt
+pub fn Inventory::checked(Array[Record]) -> Result[Self, Int32]
+pub fn Inventory::lookup(Self, Map[String, String]) -> Array[Record]
+pub fn Inventory::new(Array[Record]) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Prompt {
+  Ask(String)
+  StaffReview
+}
+
+pub(all) struct Record {
+  id : Int32
+  facts : Map[String, String]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ReviewReason {
+  NoCandidate
+  Ambiguous
+  MissingEvidence
+  VerifyInPerson
+}
+
+// Type aliases
+
+// Traits
